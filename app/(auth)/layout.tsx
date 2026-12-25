@@ -1,14 +1,20 @@
-// this layout will be used for the entire app which is the main component, so it is the root layout
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
-    return (
-        // main because it is the main page of the app
-        <main>
+import React from 'react'
 
+const AuthLayout = ({ children }: { children: React.ReactNode }) => {
+    return (
+        <main className="flex min-h-screen w-full justify-between font-inter">
             {children}
+            <div className="auth-asset">
+                <div className="auth-asset-content">
+                    <img src="/icons/auth-image.svg" 
+                    alt="Auth Image"
+                    width={500}
+                    height={500}
+                    />
+                </div>
+            </div>
         </main>
-    );
+    )
 }
+
+export default AuthLayout

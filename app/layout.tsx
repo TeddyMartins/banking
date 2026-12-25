@@ -3,16 +3,6 @@ import type { Metadata } from "next";
 import { Inter, IBM_Plex_Serif } from "next/font/google";
 import "./globals.css";
 
-// CREATES FONTS BELOW
-//"const inter" this is font declaration below
-
-// const inter = Inter({ subsets: ["latin"], variable: '--font-inter'});
-// const ibmPlexSerif = IBM_Plex_Serif({
-//   subsets: ['latin'],
-//   weight: ['400', '700'],
-//   variable: '--font-ibm-plex-serif'
-// })
-
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 const ibm_Plex_Serif = IBM_Plex_Serif({
   subsets: ['latin'],
@@ -37,10 +27,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
-    <html
-      lang="en">
-      <body className={'${inter.variable} ${ibm_Plex_Serif.variable}'}>{children}</body>
+    <html lang="en">
+      {/* Backticks allow us to access the font variables */}
+      <body className={`${inter.variable} ${ibm_Plex_Serif.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }

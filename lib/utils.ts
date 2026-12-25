@@ -2,6 +2,7 @@
 import { type ClassValue, clsx } from "clsx";
 import qs from "query-string";
 import { twMerge } from "tailwind-merge";
+import z from "zod";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -193,3 +194,32 @@ export const getTransactionStatus = (date: Date) => {
 
   return date > twoDaysAgo ? "Processing" : "Success";
 };
+
+// Auth form validation schema
+export const authFormSchema = ( type: string ) => z.object ({
+    // sign up
+    username: z.string().optional(),
+    firstName:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(3, "Required"),
+    lastName:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(3),
+    address1:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })  
+      .max(50),
+    city:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })  
+      .max(50),
+    state:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(2)
+      .max(2),
+    postalCode:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(1, "Required")
+      .min(3, "String must contain at least 3 characters")
+      .max(6, "String must contain at most 6 characters"),
+    dateOfBirth:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(3),
+    ssn:type === 'sign-in' ? z.string().optional() : z.string({ error: "Required" })
+      .min(4, "String must contain at least 4 characters"),
+    // both sign in and sign up
+    email: z.email({ error: "Required" }),
+    password: z.string({ error: "Required" })
+      .min(8,  "String must contain at least 8 characters"),
+})
