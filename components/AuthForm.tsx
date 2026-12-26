@@ -23,6 +23,7 @@ import { authFormSchema } from '@/lib/utils'
 import { Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { signUp, signIn, getLoggedInUser } from '@/lib/actions/movement'
+import PlaidLink from './PlaidLink'
 
 // The loading circle rotating when equals true
 const AuthForm = ({ type }: {type: string}) => {
@@ -54,9 +55,21 @@ const AuthForm = ({ type }: {type: string}) => {
         // Do something with the form values.
         // This will be type-safe and validated.
         setisLoading(true)
-        
+
         try {
             // Sign up with Appwrite & create a plaid link token
+            const userData ={
+                firstName: data.firstName!,
+                lastName: data.lastName!,
+                address1: data.address1!,
+                city: data.city!,
+                state: data.state!,
+                postalCode: data.postalCode!,
+                dateOfBirth: data.dateOfBirth!,
+                ssn: data.ssn!,
+                email: data.email,
+                password: data.password,
+            }
 
             if (type === 'sign-up') {
                 const newUser = await signUp(data);
@@ -77,9 +90,9 @@ const AuthForm = ({ type }: {type: string}) => {
         } finally {
              setisLoading(false);
         }
-           
+
     }
-    
+
 
 
     return (
@@ -92,7 +105,7 @@ const AuthForm = ({ type }: {type: string}) => {
                     width={34} 
                     height={34}
                     alt="Horizon logo" />
-                
+
                 {/* this is the text by the logo */}
                 <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">Horizon</h1>
             </Link>
@@ -112,9 +125,10 @@ const AuthForm = ({ type }: {type: string}) => {
                 </h1>
             </div>
         </header>
+        {/* Connect your bank account if user is logged in */}
         { user ? (
             <div className="flex flex-col gap-4">
-                {/* PlaidLink */}
+                <PlaidLink user={user} variant="primary"/>
             </div>
         ): (
             <>
@@ -135,7 +149,7 @@ const AuthForm = ({ type }: {type: string}) => {
                                     label='Last Name'
                                     placeholder='Enter your last name'/>
                                 </div>
-                                
+
                                     <CustomInput
                                         control={form.control}
                                         name='address1'
@@ -159,7 +173,7 @@ const AuthForm = ({ type }: {type: string}) => {
                                     label='Postal Code'
                                     placeholder='Enter: 11101'/>
                                 </div>
-                                    
+
                                 <div className= "flex gap-4">
                                     <CustomInput
                                     control={form.control}
@@ -184,7 +198,7 @@ const AuthForm = ({ type }: {type: string}) => {
                             name='password'
                             label='Password'
                             placeholder='Enter your password'/>
-                        
+
                         {/* the div makes the button full width and adds spacing between the button and other elements */}
                         <div className="flex flex-col gap-4">
                             {/* is loading is disabled so that a user cannot span my databse to submit the form while it is loading */}
@@ -198,7 +212,7 @@ const AuthForm = ({ type }: {type: string}) => {
                                     ) : type === 'sign-in' ? 'Sign In' : 'Sign Up'}
                             </Button>
                         </div>
-                        
+
                     </form>
                 </Form>
 
